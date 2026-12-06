@@ -179,6 +179,7 @@ main { position: relative; }
 .fleet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .fleet-card { overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: #fff; transition: transform .22s ease, box-shadow .22s ease; }
 .fleet-card img { width: 100%; height: 185px; object-fit: cover; background: #e4ebf0; }
+.fleet-card img.fleet-vehicle-image-contained { box-sizing: border-box; padding: 10px 12px; object-fit: contain; background: #fff; }
 .fleet-card-body { padding: 20px; }
 .fleet-card-body h3 { margin: 0; font-size: 20px; }
 .fleet-card-body > p { margin: 6px 0 16px; color: var(--muted); font-size: 12px; }

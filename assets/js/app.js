@@ -238,13 +238,17 @@ document.addEventListener('DOMContentLoaded', function () {
     card.className = 'fleet-card';
     var image = document.createElement('img');
     var category = String(car.category || '').toUpperCase();
-    var fallbackImage = fleetImage(category, car.name);
-    image.src = fallbackImage;
+    var imageSource = fleetImage(car.name, car.image);
+    if (imageSource) {
+      image.src = imageSource;
+      if (/\.png(?:$|\?)/i.test(imageSource)) image.className = 'fleet-vehicle-image-contained';
+    } else {
+      image.hidden = true;
+    }
     image.alt = car.name ? car.name + ' taxi' : 'JB Travels vehicle';
     image.loading = 'lazy';
     image.addEventListener('error', function () {
-      image.src = fallbackImage;
-      image.onerror = null;
+      image.hidden = true;
     });
 
     var body = document.createElement('div');
@@ -284,18 +288,18 @@ document.addEventListener('DOMContentLoaded', function () {
     return card;
   }
 
-  function fleetImage(category, carName) {
-    var images = {
-      HATCHBACK: 'assets/images/fleet-hatchback.jpg',
-      SEDAN: 'assets/images/fleet-sedan.jpg',
-      SUV: 'assets/images/fleet-suv.jpg',
-      MUV: 'assets/images/fleet-muv.jpg',
-      PREMIUM: 'assets/images/fleet-premium.jpg'
-    };
+  function fleetImage(carName, configuredImage) {
     var model = String(carName || '').toLowerCase();
-    if (/innova|carens|ertiga/.test(model)) return images.MUV;
-    if (/dzire/.test(model)) return images.SEDAN;
-    return images[category] || images.SEDAN;
+    if (/innova/.test(model)) return 'assets/images/toyota-innova-crysta.png?v=20261206-3';
+    if (/ertiga/.test(model)) return 'assets/images/ertiga.png?v=20261206-3';
+    if (/dzire/.test(model)) return 'assets/images/swift-desire.png?v=20261206-3';
+    if (/kia/.test(model)) return 'assets/images/kia-kran.jpg';
+    if (typeof configuredImage === 'string' &&
+        /^assets\/images\/[A-Za-z0-9._/-]+\.(?:jpe?g|png|webp)$/i.test(configuredImage) &&
+        configuredImage.indexOf('..') === -1) {
+      return configuredImage;
+    }
+    return '';
   }
 
   function categoryLabel(category) {
